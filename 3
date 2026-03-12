@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Point2D {
+	private:
+        int x;
+        int y;
+        static int PointCount;
+	public:
+		Point2D(){
+		    int x = 0;
+		    int y = 0;
+		    PointCount++;
+		    cout << "Был вызван конструктор по умолчанию с координатами точек: "<< x <<" "<< y<<endl;
+		    
+		}
+		
+		Point2D(int fx, int fy){
+		    x = fx;
+		    y = fy;
+		    PointCount++;
+		    cout << "Был вызван конструктор c параметрами с координатами точек: "<< x <<" "<< y<<endl;
+		}
+		Point2D(const Point2D& other) {
+        x = other.x;
+        y = other.y;
+        PointCount++;
+        cout << "Был вызван конструктор копирования с координатами точек: "<< x <<" "<< y<<endl;
+		}
+		
+	    ~Point2D() {
+        cout << "Деструктор для точки: "<< x <<" "<< y<<endl;
+        PointCount--;
+        }
+        
+        static int getPointCount() {
+        return PointCount;
+        }
+	    	
+		void print() const {
+        cout << "Точка (" << x << ", " << y << ")" << endl;
+        }
+};
+
+int main() {
+    cout << "Начало main. Количество точек: " << Point2D::getPointCount() << endl;
+    cout << "----------------------------------------" << endl;
+    
+    // 1. Создание точки через конструктор с параметрами
+    cout << "Создание точки p1:" << endl;
+    Point2D p1(3, 4);
+    
+    
+    
+    return 0;
+}
